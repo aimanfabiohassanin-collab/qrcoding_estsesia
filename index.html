@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Visualizza Parametro</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; background-color: #f9f9f9; }
+        .box { font-size: 24px; color: #333; padding: 20px; border: 2px solid #4CAF50; border-radius: 8px; display: inline-block; background: #fff; }
+        h1 { color: #4CAF50; }
+    </style>
+</head>
+<body>
+    <h1>Valore dal QR Code</h1>
+    <div class="box" id="output">Caricamento...</div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const valore = params.get("valore");
+        document.getElementById("output").textContent = valore ? valore : "Nessun valore trovato.";
+    </script>
+</body>
+</html>
